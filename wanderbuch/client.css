@@ -1,0 +1,96 @@
+/* wanderbuch — a paper booklet, whatever the theme. Restyle with the --wb-*
+   properties; the booklet keeps its own paper and ink in both colour schemes. */
+.wb {
+  --wb-paper: #fbf6ea;
+  --wb-cover: #3b2f25;
+  --wb-cover-ink: #efe4cf;
+  --wb-desk: #e3d8c5;
+  --wb-text: #2a2520;
+  --wb-muted: #6b6052;
+  --wb-rule: #d9cfbd;
+  --wb-hand: #22304f;
+  --wb-hand-font: "Bradley Hand", "Segoe Print", Noteworthy, "Chalkboard SE", Georgia, serif;
+  --wb-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --wb-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --wb-w: min(64rem, calc(100vw - 2rem));
+  width: var(--wb-w);
+  margin: 2rem calc(50% - var(--wb-w) / 2);
+  container-type: inline-size;
+}
+.wb-pages {
+  display: flex; gap: 4px;
+  /* a border, not padding: the next page must not peek into it */
+  border: 14px solid var(--wb-desk); background: var(--wb-desk); border-radius: 10px;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.wb-pages:focus-visible { outline: 3px solid var(--color-accent, #8a5a10); outline-offset: 3px; }
+.wb-page {
+  flex: 0 0 100%; scroll-snap-align: start;
+  min-height: 31rem; box-sizing: border-box; padding: 1.6rem 1.8rem;
+  display: flex; flex-direction: column; gap: 0.9rem;
+  background: var(--wb-paper); color: var(--wb-text);
+  border: 1px solid var(--wb-rule); border-radius: 4px;
+}
+@container (min-width: 44rem) {
+  .wb-page { flex-basis: calc(50% - 2px); }
+}
+.wb-head { display: flex; justify-content: space-between; font-family: var(--wb-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wb-muted); }
+
+/* The cover */
+.wb-cover { background: var(--wb-cover); color: var(--wb-cover-ink); border-color: var(--wb-cover); justify-content: center; align-items: center; text-align: center; gap: 0.6rem; }
+.wb-cover p { margin: 0; }
+.wb-cover-kicker { font-family: var(--wb-serif); font-size: 2.6rem; letter-spacing: 0.04em; }
+.wb-cover-owner { font-family: var(--wb-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; padding-top: 0.6rem; border-top: 1px solid currentColor; }
+.wb-cover-meta { font-family: var(--wb-mono); font-size: 0.75rem; opacity: 0.8; }
+.wb-cover-intro { max-width: 22rem; margin-top: 1.5rem !important; font-family: var(--wb-serif); font-style: italic; line-height: 1.5; opacity: 0.9; }
+
+/* The printed form, filled in by hand */
+.wb-fields { display: grid; gap: 0.5rem; margin: 0.4rem 0 0; }
+.wb-fields div { display: flex; gap: 0.8rem; align-items: baseline; padding-bottom: 0.3rem; border-bottom: 1px solid var(--wb-rule); }
+.wb-fields dt { flex: 0 0 4.5rem; font-family: var(--wb-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wb-muted); }
+.wb-fields dd { margin: 0; font-family: var(--wb-hand-font); font-size: 1.15rem; line-height: 1.25; color: var(--wb-hand); }
+.wb-fields a { color: inherit; }
+.wb-note { margin: auto 0 0; font-family: var(--wb-hand-font); font-size: 1.05rem; line-height: 1.4; color: var(--wb-hand); }
+.wb-signed { margin: 0; font-size: 0.8125rem; color: var(--wb-muted); }
+
+/* The stamp */
+.wb-stamp-row { display: flex; justify-content: flex-end; padding: 0.4rem 0.8rem 0 0; }
+.wb-stamp {
+  --ink: #2b3a8c;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem;
+  box-sizing: border-box; text-align: center; text-transform: uppercase;
+  font-family: var(--wb-mono); color: var(--ink); opacity: 0.86; mix-blend-mode: multiply;
+}
+.wb-round { width: 9.5rem; height: 9.5rem; border-radius: 50%; border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--wb-paper), inset 0 0 0 7px var(--ink); padding: 0 1rem; }
+.wb-oval { width: 11.5rem; height: 7.5rem; border-radius: 50%; border: 3px solid var(--ink); padding: 0 1.2rem; }
+.wb-rect { padding: 0.8rem 1.3rem; border: 5px double var(--ink); border-radius: 4px; max-width: 13rem; }
+.wb-stamp-top, .wb-stamp-bottom { font-size: 0.66rem; letter-spacing: 0.14em; line-height: 1.2; }
+.wb-stamp-main { font-family: var(--wb-serif); font-size: 1.45rem; line-height: 1.05; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.wb-long .wb-stamp-main { font-size: 1.15rem; }
+.wb-longer .wb-stamp-main { font-size: 0.95rem; }
+.wb-ink-blue { --ink: #2b3a8c; } .wb-ink-red { --ink: #a8322a; } .wb-ink-violet { --ink: #5a3d8f; }
+.wb-ink-green { --ink: #2f6b45; } .wb-ink-black { --ink: #2b2b2b; }
+.wb-tilt-0 { transform: rotate(-6deg); } .wb-tilt-1 { transform: rotate(7deg); } .wb-tilt-2 { transform: rotate(-3deg); }
+.wb-tilt-3 { transform: rotate(4deg); } .wb-tilt-4 { transform: rotate(-9deg); } .wb-tilt-5 { transform: rotate(2deg); }
+
+/* The page still to be stamped */
+.wb-next-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; }
+.wb-next-body p { margin: 0; max-width: 18rem; color: var(--wb-muted); }
+.wb-empty { --ink: #a99e8c; border-style: dashed; box-shadow: none; mix-blend-mode: normal; }
+.wb-empty .wb-stamp-main { font-family: var(--wb-mono); font-size: 0.7rem; letter-spacing: 0.12em; }
+.wb-next-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; background: var(--wb-text); color: var(--wb-paper) !important; text-decoration: none; }
+
+/* Page turning (client.js unhides it) */
+.wb-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+.wb-nav[hidden] { display: none; }
+.wb-turn { min-width: 2.75rem; min-height: 2.75rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.wb-turn:disabled { opacity: 0.35; cursor: default; }
+.wb-count { font-family: var(--wb-mono); font-size: 0.8125rem; }
+
+@media print {
+  .wb { width: auto; margin: 1rem 0; }
+  .wb-pages { display: block; overflow: visible; background: none; border: 0; }
+  .wb-page { break-inside: avoid; margin-bottom: 1rem; min-height: 0; }
+  .wb-nav { display: none; }
+}
