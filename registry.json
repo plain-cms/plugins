@@ -61,5 +61,14 @@
     "runsAt": "build",
     "author": "victorantos",
     "path": "collection-feeds"
+  },
+  {
+    "id": "page-history",
+    "title": "Page History",
+    "category": "content",
+    "description": "A page's own git history, on the page: a version bar that shows each past version in the page's real design with what changed highlighted, or a text timeline of every commit. Built for a CV.",
+    "runsAt": "both",
+    "author": "victorantos",
+    "path": "page-history"
   }
 ]

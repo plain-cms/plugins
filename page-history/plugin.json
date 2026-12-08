@@ -1,0 +1,27 @@
+{
+  "name": "page-history",
+  "title": "Page history",
+  "version": "1.1.0",
+  "description": "Publishes a page's git history: a version bar on the page itself, showing each past version in the page's real design with what changed highlighted \u2014 or a standalone timeline page.",
+  "hooks": [
+    "afterBuild"
+  ],
+  "client": {
+    "js": "client.js",
+    "css": "client.css"
+  },
+  "options": {
+    "pages": [],
+    "skipClasses": [],
+    "maxChanges": 6,
+    "hideUnchanged": false,
+    "hideCommits": [],
+    "subjectPattern": "",
+    "subjects": {},
+    "commitUrl": "",
+    "bar": false,
+    "contentClass": "prose",
+    "keepFirst": false
+  },
+  "note": "List each page under \"pages\": {\"page\": \"pages/about\", \"bar\": true}. Optional per page: url, liveUrl, since (YYYY-MM-DD), keepFirst, barLabel, currentLabel, firstLabel, title, lede, fileLabel, and any option above. CI must check out full history (actions/checkout with fetch-depth: 0)."
+}
