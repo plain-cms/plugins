@@ -8,6 +8,8 @@
 // The booklet is plain HTML and CSS: without JavaScript the pages scroll
 // sideways and snap; client.js only adds the page-turn buttons.
 
+import { labelsFor, countStamps } from './labels.js';
+
 const MARKER = /<p>\s*\[\[wanderbuch\]\]\s*<\/p>|\[\[wanderbuch\]\]/g;
 const INKS = ['blue', 'red', 'violet', 'green', 'black'];
 const SHAPES = ['round', 'rect'];
@@ -16,13 +18,27 @@ const TILTS = 6; // client.css defines .wb-tilt-0 … .wb-tilt-5
 export default {
   renderPage(page, html, site, options) {
     if (!html.includes('[[wanderbuch]]')) return html;
-    const book = site.data[options.data || 'wanderbuch'];
+    const name = options.data || 'wanderbuch';
     const lang = page?.language || site.config.site.language || 'en';
-    return html.replace(MARKER, () => booklet(book, lang, options, site));
+    const book = translated(site.data[name], site.data[`${name}.${String(lang).split('-')[0]}`]);
+    const words = labelsFor(lang, options.labels);
+    return html.replace(MARKER, () => booklet(book, lang, words, options, site));
   },
 };
 
-function booklet(book, lang, options, site) {
+/**
+ * data/wanderbuch.<lang>.json translates data/wanderbuch.json: any top-level
+ * key replaces the original's, and its "entries" are matched by position, each
+ * replacing only the fields it gives (place, trade, note…) — dates and stamps
+ * stay in one place.
+ */
+function translated(book, local) {
+  if (!local || Array.isArray(book) || !book) return book;
+  const entries = (book.entries || []).map((e, i) => ({ ...e, ...(local.entries?.[i] || {}), stamp: { ...(e.stamp || {}), ...(local.entries?.[i]?.stamp || {}) } }));
+  return { ...book, ...local, entries, next: book.next || local.next ? { ...(book.next || {}), ...(local.next || {}) } : undefined };
+}
+
+function booklet(book, lang, w, options, site) {
   const entries = Array.isArray(book) ? book : book?.entries;
   if (!Array.isArray(entries) || !entries.length) {
     return `<p><em>The Wanderbuch has no pages yet: add data/${esc(options.data || 'wanderbuch')}.json — see plugins/wanderbuch/README.md.</em></p>`;
@@ -31,37 +47,38 @@ function booklet(book, lang, options, site) {
   const title = book.title || 'Wanderbuch';
   const first = year(entries[0].from);
   const last = entries[entries.length - 1];
-  const span = first ? `${first}–${last.to ? year(last.to) : 'today'}` : '';
-  const pages = entries.map((e, i) => page(e, i, owner, lang)).join('\n');
-  const next = book.next ? nextPage(book.next, entries.length + 2) : '';
+  const span = first ? `${first}–${last.to ? year(last.to) : w.today}` : '';
+  const pages = entries.map((e, i) => page(e, i, owner, lang, w)).join('\n');
+  const next = book.next ? nextPage(book.next, entries.length + 2, w) : '';
+  const heading = book.heading ? 'h1' : 'p'; // the cover's title can be the page's own heading
   const total = entries.length + 1 + (next ? 1 : 0);
-  return `<section class="wb" data-wb aria-label="${esc(title)} of ${esc(owner)}">
-<div class="wb-pages" tabindex="0" aria-label="Pages — scroll sideways">
+  return `<section class="wb" data-wb aria-label="${esc(title)} ${esc(w.bookOf)} ${esc(owner)}">
+<div class="wb-pages" tabindex="0" aria-label="${esc(w.strip)}">
 <article class="wb-page wb-cover">
-<p class="wb-cover-kicker">${esc(title)}</p>
+<${heading} class="wb-cover-kicker">${esc(title)}</${heading}>
 <p class="wb-cover-owner">${esc(owner)}</p>
-<p class="wb-cover-meta">${entries.length} ${entries.length === 1 ? 'stamp' : 'stamps'}${span ? ` · ${esc(span)}` : ''}</p>
+<p class="wb-cover-meta">${esc(countStamps(entries.length, lang, w))}${span ? ` · ${esc(span)}` : ''}</p>
 ${book.intro ? `<p class="wb-cover-intro">${esc(book.intro)}</p>` : ''}
 </article>
 ${pages}
 ${next}
 </div>
 <div class="wb-nav" hidden>
-<button type="button" class="wb-turn" data-wb-prev aria-label="Previous pages">←</button>
-<span class="wb-count" aria-live="polite">Page <span data-wb-at>1</span> of ${total}</span>
-<button type="button" class="wb-turn" data-wb-next aria-label="Next pages">→</button>
+<button type="button" class="wb-turn" data-wb-prev aria-label="${esc(w.prev)}">←</button>
+<span class="wb-count" aria-live="polite">${esc(w.page)} <span data-wb-at>1</span> ${esc(w.of)} ${total}</span>
+<button type="button" class="wb-turn" data-wb-next aria-label="${esc(w.next)}">→</button>
 </div>
 </section>`;
 }
 
-function page(e, i, owner, lang) {
+function page(e, i, owner, lang, w) {
   const ink = INKS.includes(e.ink) ? e.ink : INKS[i % INKS.length];
   const shape = ['round', 'rect', 'oval'].includes(e.shape) ? e.shape : SHAPES[i % SHAPES.length];
   const city = String(e.place || '').split(',')[0].trim();
   const stamp = {
     top: e.stamp?.top ?? e.master ?? '',
     main: e.stamp?.main ?? city,
-    bottom: e.stamp?.bottom ?? (e.to ? `${year(e.from)}–${year(e.to)}` : `since ${year(e.from)}`),
+    bottom: e.stamp?.bottom ?? (e.to ? `${year(e.from)}–${year(e.to)}` : `${w.since} ${year(e.from)}`),
   };
   const size = stamp.main.length > 11 ? ' wb-longer' : stamp.main.length > 8 ? ' wb-long' : '';
   const field = (label, value) => (value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : '');
@@ -69,12 +86,12 @@ function page(e, i, owner, lang) {
   return `<article class="wb-page" id="wb-${i + 1}">
 <header class="wb-head"><span>${esc(owner)}</span><span>${i + 2}</span></header>
 <dl class="wb-fields">
-${e.master ? `<div><dt>Master</dt><dd>${master}</dd></div>` : ''}
-${field('Place', e.place)}
-${field('Dates', dates(e.from, e.to, lang))}
-${field('Trade', e.trade)}
+${e.master ? `<div><dt>${esc(w.master)}</dt><dd>${master}</dd></div>` : ''}
+${field(esc(w.place), e.place)}
+${field(esc(w.dates), dates(e.from, e.to, lang))}
+${field(esc(w.trade), e.trade)}
 </dl>
-<div class="wb-stamp-row"><div class="wb-stamp wb-${shape} wb-ink-${ink} wb-tilt-${i % TILTS}${size}" role="img" aria-label="Stamp: ${esc([stamp.top, stamp.main, stamp.bottom].filter(Boolean).join(', '))}">
+<div class="wb-stamp-row"><div class="wb-stamp wb-${shape} wb-ink-${ink} wb-tilt-${i % TILTS}${size}" role="img" aria-label="${esc(w.stamp)}: ${esc([stamp.top, stamp.main, stamp.bottom].filter(Boolean).join(', '))}">
 <span class="wb-stamp-top">${esc(stamp.top)}</span><span class="wb-stamp-main">${esc(stamp.main)}</span><span class="wb-stamp-bottom">${esc(stamp.bottom)}</span>
 </div></div>
 ${e.note ? `<p class="wb-note">${esc(e.note)}</p>` : ''}
@@ -82,13 +99,13 @@ ${e.signed ? `<p class="wb-signed">— ${esc(e.signed)}</p>` : ''}
 </article>`;
 }
 
-function nextPage(next, n) {
+function nextPage(next, n, w) {
   return `<article class="wb-page wb-next">
 <header class="wb-head"><span></span><span>${n}</span></header>
 <div class="wb-next-body">
-<div class="wb-stamp wb-round wb-empty" aria-hidden="true"><span class="wb-stamp-main">${esc(next.stamp || 'Your stamp here')}</span></div>
+<div class="wb-stamp wb-round wb-empty" aria-hidden="true"><span class="wb-stamp-main">${esc(next.stamp || w.yourStamp)}</span></div>
 ${next.text ? `<p>${esc(next.text)}</p>` : ''}
-${next.url ? `<a class="wb-next-link" href="${esc(next.url)}">${esc(next.label || 'Get in touch')}</a>` : ''}
+${next.url ? `<a class="wb-next-link" href="${esc(next.url)}">${esc(next.label || w.contact)}</a>` : ''}
 </div>
 </article>`;
 }

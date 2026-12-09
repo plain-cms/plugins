@@ -42,12 +42,40 @@ Entries go oldest first, the order a booklet fills up.
 | `title` | The cover's title. Default: `Wanderbuch`. |
 | `intro` | Optional line on the cover. |
 | `next` | Optional last, empty page: `{ "text", "label", "url", "stamp" }` — a call to action. |
+| `heading` | `true` makes the cover's title the page's `<h1>` — for a page that drops its own title and lets the booklet speak. |
+
+## Other languages
+
+The booklet's printed words (Master, Place, Dates, Trade, "12 stamps", the
+page count, the button labels) follow the page's language: English, German,
+French, Italian, Spanish, Portuguese, Dutch, Romanian and Russian are built in,
+and dates are formatted for the language too.
+
+Your own words are translated in `data/wanderbuch.<lang>.json`, used on pages
+in that language (`resume.de.md` → `/de/resume/`). Give only what changes:
+top-level keys replace the original's, and `entries` are matched **by
+position**, each replacing just the fields it lists — dates, stamps and inks
+stay in the main file.
+
+```json
+{
+  "intro": "Wandernde Gesellen trugen ein Büchlein, das jeder Meister stempelte.",
+  "entries": [
+    { "place": "London, Vereinigtes Königreich", "trade": "Programmiererin" },
+    { "master": "Selbstständig", "place": "Zürich, Schweiz", "trade": "Beraterin" }
+  ],
+  "next": { "text": "Die nächste Seite ist noch leer.", "label": "Kontakt aufnehmen" }
+}
+```
+
+The stamp's city comes from `place`, so it is translated with it.
 
 ## Options
 
 | Option | Default | Meaning |
 | ------ | ------- | ------- |
 | `data` | `wanderbuch` | Which `data/<name>.json` to read — two booklets on one site need two files. |
+| `labels` | `{}` | Override printed words per language: `{"de": {"trade": "Beruf"}}`. Keys are in `labels.js`. |
 
 ## How it behaves
 
