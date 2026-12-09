@@ -79,10 +79,13 @@ The stamp's city comes from `place`, so it is translated with it.
 
 ## How it behaves
 
-- **No JavaScript needed.** The pages sit side by side and scroll sideways,
-  snapping to each page (two at a time on a wide screen, one on a phone); the
-  strip takes keyboard focus so arrow keys scroll it. `client.js` only adds
-  ← / → buttons and a page count.
+- **Pages turn like paper.** With JavaScript the booklet shows one spread at
+  a time — two pages on a wide screen, one on a phone — and ← / →, the arrow
+  keys (with the booklet focused) or a swipe turn the page over the spine in
+  3D. With `prefers-reduced-motion` the spread changes without animation.
+- **No JavaScript needed.** Without it the pages sit side by side and scroll
+  sideways, snapping to each page; the strip takes keyboard focus so arrow
+  keys scroll it.
 - **Its own paper.** The booklet keeps its paper and ink in light and dark
   schemes. Restyle with the `--wb-*` custom properties at the top of
   `client.css`; handwriting uses system fonts only (`--wb-hand-font`).

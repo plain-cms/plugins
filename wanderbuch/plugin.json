@@ -1,7 +1,7 @@
 {
   "name": "wanderbuch",
   "title": "Wanderbuch",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Your work history as a journeyman's booklet: one page per job, each with its ink stamp. Write [[wanderbuch]] in any page; speaks nine languages.",
   "hooks": [
     "renderPage"
