@@ -66,7 +66,7 @@
     "id": "wanderbuch",
     "title": "Wanderbuch",
     "category": "content",
-    "description": "Your work history as a journeyman's booklet: a cover, then one page per job with its ink stamp. Write [[wanderbuch]] in any page; pure HTML and CSS, JavaScript only adds page-turn buttons.",
+    "description": "Your work history as a journeyman's booklet: a cover, then one page per job with its ink stamp. Write [[wanderbuch]] in any page; speaks nine languages, pure HTML and CSS.",
     "runsAt": "both",
     "author": "victorantos",
     "path": "wanderbuch"

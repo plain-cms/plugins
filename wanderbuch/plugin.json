@@ -1,12 +1,18 @@
 {
   "name": "wanderbuch",
   "title": "Wanderbuch",
-  "version": "1.0.0",
-  "description": "Your work history as a journeyman's booklet: one page per job, each with its ink stamp. Write [[wanderbuch]] in any page.",
-  "hooks": ["renderPage"],
-  "client": { "js": "client.js", "css": "client.css" },
+  "version": "1.1.0",
+  "description": "Your work history as a journeyman's booklet: one page per job, each with its ink stamp. Write [[wanderbuch]] in any page; speaks nine languages.",
+  "hooks": [
+    "renderPage"
+  ],
+  "client": {
+    "js": "client.js",
+    "css": "client.css"
+  },
   "options": {
-    "data": "wanderbuch"
+    "data": "wanderbuch",
+    "labels": {}
   },
   "note": "Write [[wanderbuch]] in any page, and list your jobs in data/wanderbuch.json — see the plugin's README for the shape."
 }

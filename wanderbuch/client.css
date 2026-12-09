@@ -40,7 +40,7 @@
 /* The cover */
 .wb-cover { background: var(--wb-cover); color: var(--wb-cover-ink); border-color: var(--wb-cover); justify-content: center; align-items: center; text-align: center; gap: 0.6rem; }
 .wb-cover p { margin: 0; }
-.wb-cover-kicker { font-family: var(--wb-serif); font-size: 2.6rem; letter-spacing: 0.04em; }
+.wb .wb-cover-kicker { margin: 0; font-family: var(--wb-serif); font-size: 2.6rem; font-weight: 400; line-height: 1.1; letter-spacing: 0.04em; color: inherit; }
 .wb-cover-owner { font-family: var(--wb-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; padding-top: 0.6rem; border-top: 1px solid currentColor; }
 .wb-cover-meta { font-family: var(--wb-mono); font-size: 0.75rem; opacity: 0.8; }
 .wb-cover-intro { max-width: 22rem; margin-top: 1.5rem !important; font-family: var(--wb-serif); font-style: italic; line-height: 1.5; opacity: 0.9; }
