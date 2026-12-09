@@ -82,16 +82,24 @@
 .wb-next-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; background: var(--wb-text); color: var(--wb-paper) !important; text-decoration: none; }
 
 /* With client.js: one spread at a time, every page in the same grid cell
-   (so the booklet keeps the height of its tallest page), turned in 3D. */
-.wb-js .wb-pages { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 4px; overflow: visible; scroll-snap-type: none; perspective: 2400px; touch-action: pan-y; }
-.wb-js.wb-two .wb-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.wb-js .wb-page { grid-row: 1; grid-column: 1; visibility: hidden; backface-visibility: hidden; transform-style: preserve-3d; }
+   (so the booklet keeps the height of its tallest page). A turning page is
+   clipped at its fold, its back drawn over the next page, and --wb-shade
+   paints the shading of the curl and the shadow it casts. */
+.wb-js .wb-pages { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 4px; overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab; }
+.wb-js.wb-two .wb-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+.wb-js.wb-dragging .wb-pages { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.wb-js .wb-page { position: relative; grid-row: 1; grid-column: 1; visibility: hidden; }
 .wb-js.wb-two .wb-page:nth-child(even) { grid-column: 2; }
 .wb-js .wb-page.wb-on { visibility: visible; }
 .wb-js .wb-page.wb-top { z-index: 2; }
-.wb-js .wb-page.wb-turning { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+.wb-js .wb-page.wb-flap { z-index: 3; }
+.wb-js .wb-page::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--wb-shade, none); }
 .wb-js.wb-two .wb-page:nth-child(odd):not(.wb-cover) { box-shadow: inset -14px 0 18px -14px rgba(0, 0, 0, 0.12); }
 .wb-js.wb-two .wb-page:nth-child(even) { box-shadow: inset 14px 0 18px -14px rgba(0, 0, 0, 0.12); }
+.wb-page-back { display: none; }
+.wb-js .wb-page-back { display: block; position: relative; grid-row: 1; grid-column: 1; justify-self: start; z-index: 3; visibility: hidden; background: var(--wb-paper); border: 1px solid var(--wb-rule); border-radius: 4px; }
+.wb-js .wb-page-back.wb-on { visibility: visible; }
+.wb-js .wb-page-back::after { content: ""; position: absolute; inset: 0; background: var(--wb-shade, none); }
 
 /* Page turning (client.js unhides it) */
 .wb-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
@@ -103,6 +111,7 @@
 @media print {
   .wb { width: auto; margin: 1rem 0; }
   .wb-pages { display: block; overflow: visible; background: none; border: 0; }
-  .wb-page { break-inside: avoid; margin-bottom: 1rem; min-height: 0; visibility: visible !important; transform: none !important; box-shadow: none !important; }
+  .wb-page { break-inside: avoid; margin-bottom: 1rem; min-height: 0; visibility: visible !important; transform: none !important; clip-path: none !important; box-shadow: none !important; }
+  .wb-page::after, .wb-page-back { display: none !important; }
   .wb-nav { display: none; }
 }
