@@ -61,5 +61,14 @@
     "runsAt": "build",
     "author": "victorantos",
     "path": "collection-feeds"
+  },
+  {
+    "id": "wanderbuch",
+    "title": "Wanderbuch",
+    "category": "content",
+    "description": "Your work history as a journeyman's booklet: a cover, then one page per job with its ink stamp. Write [[wanderbuch]] in any page; pure HTML and CSS, JavaScript only adds page-turn buttons.",
+    "runsAt": "both",
+    "author": "victorantos",
+    "path": "wanderbuch"
   }
 ]
