@@ -81,6 +81,18 @@
 .wb-empty .wb-stamp-main { font-family: var(--wb-mono); font-size: 0.7rem; letter-spacing: 0.12em; }
 .wb-next-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; background: var(--wb-text); color: var(--wb-paper) !important; text-decoration: none; }
 
+/* With client.js: one spread at a time, every page in the same grid cell
+   (so the booklet keeps the height of its tallest page), turned in 3D. */
+.wb-js .wb-pages { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 4px; overflow: visible; scroll-snap-type: none; perspective: 2400px; touch-action: pan-y; }
+.wb-js.wb-two .wb-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wb-js .wb-page { grid-row: 1; grid-column: 1; visibility: hidden; backface-visibility: hidden; transform-style: preserve-3d; }
+.wb-js.wb-two .wb-page:nth-child(even) { grid-column: 2; }
+.wb-js .wb-page.wb-on { visibility: visible; }
+.wb-js .wb-page.wb-top { z-index: 2; }
+.wb-js .wb-page.wb-turning { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+.wb-js.wb-two .wb-page:nth-child(odd):not(.wb-cover) { box-shadow: inset -14px 0 18px -14px rgba(0, 0, 0, 0.12); }
+.wb-js.wb-two .wb-page:nth-child(even) { box-shadow: inset 14px 0 18px -14px rgba(0, 0, 0, 0.12); }
+
 /* Page turning (client.js unhides it) */
 .wb-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
 .wb-nav[hidden] { display: none; }
@@ -91,6 +103,6 @@
 @media print {
   .wb { width: auto; margin: 1rem 0; }
   .wb-pages { display: block; overflow: visible; background: none; border: 0; }
-  .wb-page { break-inside: avoid; margin-bottom: 1rem; min-height: 0; }
+  .wb-page { break-inside: avoid; margin-bottom: 1rem; min-height: 0; visibility: visible !important; transform: none !important; box-shadow: none !important; }
   .wb-nav { display: none; }
 }
