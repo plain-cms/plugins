@@ -80,9 +80,13 @@ The stamp's city comes from `place`, so it is translated with it.
 ## How it behaves
 
 - **Pages turn like paper.** With JavaScript the booklet shows one spread at
-  a time — two pages on a wide screen, one on a phone — and ← / →, the arrow
-  keys (with the booklet focused) or a swipe turn the page over the spine in
-  3D. With `prefers-reduced-motion` the spread changes without animation.
+  a time — two pages on a wide screen, one on a phone. Drag a page with the
+  mouse or a finger and it bends under the pointer: it folds, its back curls
+  over with shading at the fold, and the page beneath shows through. Let go
+  past a third of the way, or flick, and it turns; otherwise it settles back.
+  ← / → and the arrow keys (with the booklet focused) play the same curl.
+  Vertical swipes still scroll the page. With `prefers-reduced-motion`,
+  dragging still works but nothing animates by itself.
 - **No JavaScript needed.** Without it the pages sit side by side and scroll
   sideways, snapping to each page; the strip takes keyboard focus so arrow
   keys scroll it.
