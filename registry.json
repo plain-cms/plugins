@@ -70,5 +70,14 @@
     "runsAt": "both",
     "author": "victorantos",
     "path": "wanderbuch"
+  },
+  {
+    "id": "downloads",
+    "title": "Downloads",
+    "category": "analytics",
+    "description": "Counts the downloads of your app's installers and shows them in the admin by day, country, version and platform. Totals only, no IP address. Needs a small Cloudflare Worker, which comes with it.",
+    "runsAt": "admin",
+    "author": "victorantos",
+    "path": "downloads"
   }
 ]

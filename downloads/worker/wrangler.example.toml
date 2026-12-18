@@ -1,0 +1,19 @@
+# Copy this to workers/downloads/wrangler.toml in your site, outside plugins/:
+# updating the plugin replaces everything in its own folder.
+name = "example-downloads"
+main = "../../plugins/downloads/worker/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true          # the admin reads the report from this address
+
+# The files to count. A pattern can only end in *, so give your installers' names
+# a common start. Everything else on the host never reaches the Worker.
+routes = [{ pattern = "downloads.example.com/Example-*", zone_name = "example.com" }]
+
+[vars]
+ADMIN_REPO = "you/your-site"            # who may read the report: push access to this repository
+ADMIN_ORIGIN = "https://example.com"    # where /admin/ is, scheme and host only
+
+[[d1_databases]]
+binding = "DB"
+database_name = "example-downloads"
+database_id = "the id that wrangler d1 create prints"

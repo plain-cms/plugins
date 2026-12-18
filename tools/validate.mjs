@@ -9,7 +9,7 @@ if (!Array.isArray(registry)) fail('registry.json must be a JSON array');
 const ids = new Set();
 for (const e of registry) {
   for (const k of ['id', 'title', 'description']) if (!e[k]) fail(`registry entry missing "${k}": ${JSON.stringify(e)}`);
-  if (e.runsAt && !['client', 'build', 'both'].includes(e.runsAt)) fail(`registry entry ${e.id}: runsAt must be client|build|both`);
+  if (e.runsAt && !['client', 'build', 'both', 'admin'].includes(e.runsAt)) fail(`registry entry ${e.id}: runsAt must be client|build|both|admin`);
   if (ids.has(e.id)) fail(`duplicate registry id: ${e.id}`);
   ids.add(e.id);
   const dir = e.path || e.id;
