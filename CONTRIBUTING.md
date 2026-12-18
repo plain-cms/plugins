@@ -11,7 +11,7 @@ people's sites. Open a PR that adds one folder plus a `registry.json` entry.
 - [ ] Client code reads options from `JSON.parse(document.getElementById('plugin-options').textContent)['your-plugin']`.
 - [ ] No obfuscated/minified code, no telemetry, no data exfiltration. Any third-party network call is disclosed in the plugin's `README.md`.
 - [ ] A `README.md` documenting usage and every option.
-- [ ] A `registry.json` entry: `{ id, title, category, description, runsAt, author }` where `runsAt` is `client`, `build`, or `both`.
+- [ ] A `registry.json` entry: `{ id, title, category, description, runsAt, author }` where `runsAt` is `client`, `build`, `both`, or `admin` (only a screen in the admin).
 - [ ] `runsAt` is honest — `build` means your `index.js` runs in the installing site's CI with write access to its repo.
 
 `node tools/validate.mjs` must pass (CI runs it on every PR).

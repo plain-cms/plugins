@@ -20,6 +20,7 @@ visitors' browsers — so every plugin listed here is reviewed before it ships. 
 | [cv](cv/) | both | Makes any page your live CV — switchable, with a PDF download button and a print-clean stylesheet. |
 | [collection-feeds](collection-feeds/) | build | Next events and latest posts per page, in the page's language — upcoming/past split, next recurring meeting, type labels. |
 | [wanderbuch](wanderbuch/) | both | Your work history as a journeyman's booklet: one page per job, each with its ink stamp. |
+| [downloads](downloads/) | admin | Counts your app's downloads and shows them in the admin, through a small Cloudflare Worker of your own. |
 
 ## How install works
 

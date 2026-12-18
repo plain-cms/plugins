@@ -1,0 +1,11 @@
+{
+  "name": "downloads",
+  "version": "1.0.0",
+  "description": "Counts the downloads of your app's installers and shows them in the admin: today, by day, country, version and platform. Totals only, no IP address and no cookie.",
+  "admin": {
+    "js": "admin.js",
+    "screens": [{ "id": "downloads", "label": "Downloads" }]
+  },
+  "options": { "service": "downloads" },
+  "note": "Needs the plugin's own counter, a small Cloudflare Worker with a D1 database in front of the host your files are on, and its URL under \"services\" — see plugins/downloads/README.md."
+}
