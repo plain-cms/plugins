@@ -78,7 +78,8 @@ export default {
     const versions = [...head.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/g)].map(([tag]) => ({
       tag, code: /\bhreflang="([^"]+)"/.exec(tag)?.[1], url: /\bhref="([^"]+)"/.exec(tag)?.[1],
     })).filter((version) => version.code && version.url);
-    const list = versions.filter((version) => version.code !== 'x-default');
+    const order = site.config.site.languages || [], place = ({ code }) => (order.indexOf(code) + 1) || 99;
+    const list = versions.filter((version) => version.code !== 'x-default').sort((a, b) => place(a) - place(b));
     const here = /<html\b[^>]*\blang="([^"]+)"/.exec(head)?.[1];
     const original = list.find((version) => version.code === site.config.site.language);
     if (original && list.length === versions.length) html = html.replace(original.tag, `${original.tag}\n${original.tag.replace(/hreflang="[^"]+"/, 'hreflang="x-default"')}`);

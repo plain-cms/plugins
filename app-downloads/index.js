@@ -36,7 +36,7 @@ export function money(text) {
 export function priceIn(text, locale) {
   const { amount, currency } = money(text);
   const digits = amount.includes('.') ? 2 : 0;
-  return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(Number(amount));
+  return new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(Number(amount));
 }
 
 /** Which computers a line is for, from its first part. "" when it names no system. */
