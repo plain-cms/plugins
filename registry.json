@@ -70,5 +70,41 @@
     "runsAt": "both",
     "author": "victorantos",
     "path": "wanderbuch"
+  },
+  {
+    "id": "translation-kit",
+    "title": "Translation Kit",
+    "category": "content",
+    "description": "For sites in several languages: translated pages take the fields they leave out from the original, data files and page links follow the language, and the theme gets a language menu without JavaScript.",
+    "runsAt": "build",
+    "author": "victorantos",
+    "path": "translation-kit"
+  },
+  {
+    "id": "language-offer",
+    "title": "Language Offer",
+    "category": "content",
+    "description": "Offers visitors the page in their own language, in that language, and remembers their choice on their device. Never switches anybody who hasn't asked.",
+    "runsAt": "client",
+    "author": "victorantos",
+    "path": "language-offer"
+  },
+  {
+    "id": "app-downloads",
+    "title": "App Downloads",
+    "category": "content",
+    "description": "Download and price lists for a page about an app: links per system with the visitor's own first, checkout links, and price data for search engines.",
+    "runsAt": "both",
+    "author": "victorantos",
+    "path": "app-downloads"
+  },
+  {
+    "id": "globe",
+    "title": "Globe",
+    "category": "media",
+    "description": "A small globe that visitors can turn, with a pin on one place. Coastlines included, nothing fetched.",
+    "runsAt": "client",
+    "author": "victorantos",
+    "path": "globe"
   }
 ]
