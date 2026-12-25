@@ -1,0 +1,8 @@
+{
+  "name": "language-offer",
+  "version": "1.0.0",
+  "description": "Offers visitors the page in their own language, in that language, and remembers what they choose. It never switches anybody who hasn't asked, so shared links and search engines get the page they came for.",
+  "client": { "js": "client.js", "css": "client.css" },
+  "options": { "remember": true, "words": {} },
+  "note": "For sites with 2+ languages whose theme writes hreflang links, as every theme that ships with plain does."
+}

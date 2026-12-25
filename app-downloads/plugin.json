@@ -1,0 +1,9 @@
+{
+  "name": "app-downloads",
+  "version": "1.0.0",
+  "description": "Download and price lists for a page about an app: two plain lists in the frontmatter become links for each system, checkout links and price data for search engines, and the visitor's own system comes first.",
+  "hooks": ["transformContent", "renderPage"],
+  "client": { "js": "client.js", "css": "client.css" },
+  "options": { "countClicks": false, "structuredData": true, "words": {} },
+  "note": "Put <!-- downloads --> and <!-- editions --> where the lists should stand."
+}

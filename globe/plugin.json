@@ -1,0 +1,7 @@
+{
+  "name": "globe",
+  "version": "1.0.0",
+  "description": "A small globe that visitors can turn with a finger, the mouse or the arrow keys, with a pin on one place. No map service, no library, nothing fetched.",
+  "client": { "js": "client.js", "css": "client.css" },
+  "options": { "sea": "#1D6672", "land": "#EAD9A0" }
+}

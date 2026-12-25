@@ -1,0 +1,10 @@
+/* A theme restyles the note through .language-offer; it is fixed, so the page never moves for it. */
+.language-offer {
+  position: fixed; z-index: 50; inset-inline-start: 1rem; bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; max-width: calc(100vw - 2rem); box-sizing: border-box;
+  padding: .5rem 1rem; border: 1px solid; border-radius: .5rem; background: Canvas; color: CanvasText; font-size: 1rem;
+}
+.language-offer a { color: inherit; font-weight: 600; padding: .6rem 0; }
+.language-offer button { background: none; border: 0; color: inherit; font: inherit; opacity: .8; padding: .6rem 0; cursor: pointer; }
+.language-offer button:hover { opacity: 1; text-decoration: underline; }
+@media print { .language-offer { display: none; } }

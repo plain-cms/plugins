@@ -1,0 +1,8 @@
+{
+  "name": "translation-kit",
+  "version": "1.0.0",
+  "description": "What a translated page needs besides its words: fields it leaves out come from the original, prices and links stay in one place, data files and page links follow the language, and a language menu that works without JavaScript.",
+  "hooks": ["init", "transformContent", "renderPage"],
+  "options": { "always": {}, "names": {} },
+  "note": "For sites with 2+ languages. Put it before plugins that read the fields it fills in."
+}

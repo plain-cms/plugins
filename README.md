@@ -20,6 +20,10 @@ visitors' browsers — so every plugin listed here is reviewed before it ships. 
 | [cv](cv/) | both | Makes any page your live CV — switchable, with a PDF download button and a print-clean stylesheet. |
 | [collection-feeds](collection-feeds/) | build | Next events and latest posts per page, in the page's language — upcoming/past split, next recurring meeting, type labels. |
 | [wanderbuch](wanderbuch/) | both | Your work history as a journeyman's booklet: one page per job, each with its ink stamp. |
+| [translation-kit](translation-kit/) | build | For sites in several languages: shared fields, translated data files, page links in the right language, and a language menu. |
+| [language-offer](language-offer/) | client | Offers visitors the page in their own language and remembers what they choose. |
+| [app-downloads](app-downloads/) | both | Download and price lists for an app, with the visitor's own system first and price data for search engines. |
+| [globe](globe/) | client | A small globe that turns under a finger, with a pin on one place. |
 
 ## How install works
 
