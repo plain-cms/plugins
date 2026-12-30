@@ -24,6 +24,7 @@ visitors' browsers — so every plugin listed here is reviewed before it ships. 
 | [language-offer](language-offer/) | client | Offers visitors the page in their own language and remembers what they choose. |
 | [app-downloads](app-downloads/) | both | Download and price lists for an app, with the visitor's own system first and price data for search engines. |
 | [globe](globe/) | client | A small globe that turns under a finger, with a pin on one place. |
+| [spotlight](spotlight/) | build | Banners for your own product, a friend's project or a sponsor, under every post or where you ask. No ad network, no cookies. |
 
 ## How install works
 

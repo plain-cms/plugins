@@ -106,5 +106,14 @@
     "runsAt": "client",
     "author": "victorantos",
     "path": "globe"
+  },
+  {
+    "id": "spotlight",
+    "title": "Spotlight",
+    "category": "content",
+    "description": "Banners for your own product, a friend's project or a sponsor — under every post or wherever you write [[spotlight:name]], in the page's language. Pure HTML and CSS: no ad network, no cookies, no JavaScript.",
+    "runsAt": "build",
+    "author": "victorantos",
+    "path": "spotlight"
   }
 ]
